@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Wedding Invitation — Rahil & Aiman</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 stroke=%22%23B9975B%22 stroke-width=%223%22 fill=%22%23FAF9F6%22/><text x=%2250%22 y=%2260%22 font-family=%22serif%22 font-size=%2236%22 font-weight=%22600%22 fill=%22%23B9975B%22 text-anchor=%22middle%22>R&amp;A</text></svg>">
+
+  <!-- Google Fonts: Cormorant Garamond, Jost, Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <!-- =========================================================
+       SECTION 1: OPENING OVERLAY (Blossom & Oud Envelope + Curtain Reveal)
+       ========================================================= -->
+  <div id="opening-overlay" class="opening-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
+    <!-- Top-right Fullscreen Toggle -->
+    <button id="fullscreen-btn" class="fullscreen-btn" aria-label="Toggle Fullscreen" title="Toggle Fullscreen">
+      <svg class="fs-icon-open" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+      <svg class="fs-icon-close" style="display:none;" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 14h6m0 0v6m0-6l-7 7m17-11h-6m0 0V4m0 6l7-7M4 10h6m0 0V4m0 6L3 3m17 11h-6m0 0v6m0-6l7 7"/>
+      </svg>
+    </button>
+
+    <!-- Sparkle / Dust Particle Canvas for Opening -->
+    <canvas id="opening-canvas" class="opening-canvas"></canvas>
+
+    <!-- The Envelope Stage -->
+    <div id="envelope-stage" class="envelope-stage">
+      <div class="envelope-outer" id="envelope-trigger">
+        <div class="envelope-shadow"></div>
+        <div class="envelope-body">
+          <!-- Background subtle texture -->
+          <div class="envelope-bg"></div>
+
+          <!-- Bottom & Side Flaps folds -->
+          <div class="envelope-fold-left"></div>
+          <div class="envelope-fold-right"></div>
+          <div class="envelope-fold-bottom"></div>
+
+          <!-- Top Flap with Embossed White-on-White Filigree -->
+          <div class="envelope-flap" id="envelope-flap">
+            <svg class="flap-filigree" viewBox="0 0 500 280" preserveAspectRatio="none">
+              <defs>
+                <filter id="filigree-emboss" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="rgba(255,255,255,0.9)" result="light"/>
+                  <feDropShadow dx="0" dy="-1" stdDeviation="0.8" flood-color="rgba(185,151,91,0.25)" result="shadow"/>
+                </filter>
+              </defs>
+              <g filter="url(#filigree-emboss)" stroke="#b9975b" stroke-opacity="0.32" fill="none" stroke-width="1.2">
+                <!-- Outer borders conforming to triangular flap -->
+                <polygon points="10,6 250,265 490,6" stroke="#b9975b" stroke-opacity="0.45" stroke-width="1.8"/>
+                <polygon points="26,14 250,250 474,14" stroke="#b9975b" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+                <!-- Delicate arabesque scrolls -->
+                <path d="M 70,30 C 130,30 160,80 200,90 C 220,95 240,80 250,110 C 260,80 280,95 300,90 C 340,80 370,30 430,30"/>
+                <path d="M 120,40 C 170,50 190,110 220,130 C 240,140 250,135 250,150 C 250,135 260,140 280,130 C 310,110 330,50 380,40"/>
+                <path d="M 170,50 C 200,80 220,140 240,170 C 246,180 250,190 250,195 C 250,190 254,180 260,170 C 280,140 300,80 330,50"/>
+                <path d="M 210,60 C 225,90 235,130 245,160 C 248,170 250,175 250,180 C 250,175 252,170 255,160 C 265,130 275,90 290,60"/>
+                <circle cx="250" cy="80" r="14" stroke="#b9975b" stroke-opacity="0.35"/>
+                <circle cx="250" cy="80" r="6" fill="#b9975b" fill-opacity="0.15"/>
+                <!-- Petal / vine tendrils -->
+                <path d="M 150,75 Q 175,100 160,120 Q 140,110 150,75 Z" fill="#fff" fill-opacity="0.5"/>
+                <path d="M 350,75 Q 325,100 340,120 Q 360,110 350,75 Z" fill="#fff" fill-opacity="0.5"/>
+                <path d="M 195,120 Q 215,145 205,165 Q 185,150 195,120 Z" fill="#fff" fill-opacity="0.4"/>
+                <path d="M 305,120 Q 285,145 295,165 Q 315,150 305,120 Z" fill="#fff" fill-opacity="0.4"/>
+              </g>
+            </svg>
+
+            <!-- Gold Wax Seal with Calligraphy Stamp -->
+            <div class="wax-seal" id="wax-seal" aria-label="Wax Seal - Click to Open">
+              <div class="wax-seal-outer-rim"></div>
+              <div class="wax-seal-inner">
+                <svg viewBox="0 0 100 100" class="wax-seal-calligraphy">
+                  <!-- Rich gold Arabic calligraphy seal design -->
+                  <circle cx="50" cy="50" r="44" stroke="#e0c285" stroke-width="1.8" fill="none" stroke-dasharray="2,2"/>
+                  <circle cx="50" cy="50" r="41" stroke="#d4af37" stroke-width="0.8" fill="none"/>
+                  <!-- Arabic calligraphy representing Barakah & Union (Bismillah & Dua style) -->
+                  <text x="50" y="44" text-anchor="middle" font-family="'Amiri', serif" font-size="21" font-weight="bold" fill="#fff5d9" filter="drop-shadow(0 1px 2px rgba(90,65,15,0.7))">بركة</text>
+                  <text x="50" y="66" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="13" letter-spacing="2" font-weight="600" fill="#fdeec8">R &amp; A</text>
+                </svg>
+              </div>
+              <div class="wax-seal-glow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- "Tap to Open" label below centre -->
+        <div class="envelope-hint">
+          <p class="tap-to-open-text">Tap to Open</p>
+          <div class="tap-finger-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v8M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h8M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curtains Stage: Draped Champagne Curtains -->
+    <div id="curtains-stage" class="curtains-stage" aria-hidden="true">
+      <div class="curtain curtain-left" id="curtain-left">
+        <div class="curtain-fold fold-1"></div>
+        <div class="curtain-fold fold-2"></div>
+        <div class="curtain-fold fold-3"></div>
+        <div class="curtain-sheen"></div>
+        <div class="curtain-trim"></div>
+      </div>
+      <div class="curtain curtain-right" id="curtain-right">
+        <div class="curtain-fold fold-1"></div>
+        <div class="curtain-fold fold-2"></div>
+        <div class="curtain-fold fold-3"></div>
+        <div class="curtain-sheen"></div>
+        <div class="curtain-trim"></div>
+      </div>
+      <!-- Golden central glow seam -->
+      <div class="curtain-glow-seam" id="curtain-glow-seam"></div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       FLOATING AUDIO SPEAKER BUTTON (Starts song-b.mp3, loops)
+       Bottom-Right, round, pale, appears only AFTER curtain reveal
+       ========================================================= -->
+  <button id="music-toggle-btn" class="music-toggle-btn" aria-label="Play Background Music" title="Play Background Music">
+    <div class="music-icon-wrapper">
+      <!-- Speaker Playing Icon (Sound Waves) -->
+      <svg id="music-icon-playing" class="music-icon music-icon-playing" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <!-- Speaker Paused Icon (Plain Speaker) -->
+      <svg id="music-icon-paused" class="music-icon music-icon-paused" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      </svg>
+    </div>
+    <span class="music-ripples"></span>
+  </button>
+
+  <!-- Background Audio Element (Strictly NO autoplay, loop, song-b.mp3) -->
+  <audio id="wedding-audio" src="assets/music/song-b.mp3" preload="metadata" loop>
+    <source src="assets/music/song-b.mp3" type="audio/mpeg">
+    <source src="music/song-b.mp3" type="audio/mpeg">
+    <source src="song-b.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <!-- =========================================================
+       PETAL SCATTER CANVAS / CONTAINER (Feature 7)
+       ========================================================= -->
+  <div id="petal-container" class="petal-container" aria-hidden="true"></div>
+
+
+  <!-- =========================================================
+       MAIN SCROLLING INVITATION (Omar & Leen Theme)
+       ========================================================= -->
+  <main id="main-content" class="main-content">
+
+    <!-- -------------------------------------------------------
+         SECTION 2: HERO
+         White marble colonnade, jasmine vines, bright light,
+         Bismillah, "Rahil & Aiman", Dates, "Scroll down",
+         and "Scatter the petals" button
+         ------------------------------------------------------- -->
+    <header id="hero" class="section hero-section">
+      <!-- Colonnade & Light Backdrop with Jasmine Tendrils -->
+      <div class="hero-backdrop">
+        <div class="hero-arch-frame">
+          <img src="assets/decorations/media-generation-gold-islamic-arch-frame-0-e02192e8-4ea8-41e6-97fe-dce4a99d982f.webp" alt="Gold Islamic Arch" class="hero-arch-img" loading="eager">
+        </div>
+        <!-- Luminous marble aura -->
+        <div class="hero-luminous-light"></div>
+        <div class="jasmine-garland garland-left"></div>
+        <div class="jasmine-garland garland-right"></div>
+      </div>
+
+      <div class="hero-content">
+        <!-- Gold Arabic Bismillah -->
+        <div class="bismillah-wrapper reveal-item">
+          <p class="bismillah-arabic" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <div class="gold-filigree-divider">
+            <span class="divider-line"></span>
+            <span class="divider-crescent">✦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <p class="invitation-intro-label reveal-item">IN THE NAME OF ALLAH, THE MOST GRACIOUS, THE MOST MERCIFUL</p>
+
+        <!-- Couple Names -->
+        <div class="hero-names-wrap reveal-item">
+          <h1 class="hero-title">
+            <span class="groom-name">Rahil</span>
+            <span class="ampersand">&amp;</span>
+            <span class="bride-name">Aiman</span>
+          </h1>
+        </div>
+
+        <!-- Scatter the petals button (Feature 7) -->
+        <div class="scatter-petals-wrap reveal-item">
+          <button id="scatter-petals-btn" class="gold-outline-btn" type="button">SCATTER THE PETALS</button>
+        </div>
+
+        <!-- Scroll Down Chevron -->
+        <div class="scroll-down-hint reveal-item">
+          <span class="scroll-down-text">Scroll down</span>
+          <div class="scroll-down-chevron">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 3: OUR STORY / INVITATION
+         Bismillah, "Two souls. One faith...", Surah Ar-Rum (30:21)
+         in a white-and-gold framed card
+         ------------------------------------------------------- -->
+    <section id="our-story" class="section story-section">
+      <div class="container">
+        <div class="marble-gold-card story-card reveal-card">
+          <div class="card-corner-motif top-left"></div>
+          <div class="card-corner-motif top-right"></div>
+          <div class="card-corner-motif bottom-left"></div>
+          <div class="card-corner-motif bottom-right"></div>
+
+          <div class="card-inner">
+            <span class="section-tag-gold">THE UNION</span>
+            <p class="card-bismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            
+            <p class="story-lead-quote">
+              &ldquo;Two souls. One faith. One beautiful journey, written long before we ever met.&rdquo;
+            </p>
+
+            <div class="gold-ornament-separator">
+              <span class="ornament-line"></span>
+              <span class="ornament-gem">۞</span>
+              <span class="ornament-line"></span>
+            </div>
+
+            <!-- Surah Ar-Rum 30:21 -->
+            <div class="quran-verse-block">
+              <p class="quran-arabic" dir="rtl" lang="ar">
+                وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا
+              </p>
+              <p class="quran-translation">
+                &ldquo;And among His signs is that He created for you spouses from among yourselves.&rdquo;
+              </p>
+              <p class="quran-reference">— Surah Ar-Rum (30:21)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 4: SCRATCH-TO-REVEAL DATE CARD (Feature 3)
+         ------------------------------------------------------- -->
+    <section id="scratch-date" class="section scratch-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">SAVE OUR DATES</span>
+          <h2 class="section-title">An Auspicious Celebration</h2>
+          <p class="section-desc">Swipe gently across the golden veil to reveal the wedding dates</p>
+        </div>
+
+        <div class="scratch-card-wrapper reveal-card">
+          <div class="scratch-card-container" id="scratch-card-container">
+            <!-- Revealed Content Layer Underneath -->
+            <div class="scratch-under-content" id="scratch-under-content">
+              <div class="scratch-revealed-inner">
+                <div class="scratch-badge">CELEBRATION DATES</div>
+                
+                <div class="revealed-event">
+                  <h3 class="revealed-title">RASM E HALDI</h3>
+                  <p class="revealed-datetime">Friday, 1 January 2027, 8:00 PM onwards</p>
+                </div>
+
+                <div class="revealed-divider">
+                  <span>✦</span>
+                </div>
+
+                <div class="revealed-event">
+                  <h3 class="revealed-title">NIKAH CEREMONY</h3>
+                  <p class="revealed-datetime">Saturday, 2 January 2027, 7:00 PM onwards, after Namaz-e-Maghrib</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gold Foil Canvas Layer on Top -->
+            <canvas id="scratch-canvas" class="scratch-canvas" width="460" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 5: EVENT CARDS (Feature 4)
+         Rasm e Haldi & Nikah Ceremony with Google Calendar links
+         ------------------------------------------------------- -->
+    <section id="events" class="section events-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">CELEBRATIONS</span>
+          <h2 class="section-title">Wedding Itinerary</h2>
+          <p class="section-desc">Join us in celebrating our cherished moments of joyous communion</p>
+        </div>
+
+        <div class="events-grid">
+          <!-- Event 1: Rasm e Haldi -->
+          <article class="event-card marble-gold-card reveal-card">
+            <div class="event-image-wrap">
+              <img src="assets/decorations/media-generation-haldi-golden-still-life-0-db772996-1508-4218-bcdc-73676b84697f.webp" alt="Rasm e Haldi celebration still life" class="event-image" loading="lazy">
+              <div class="event-image-overlay"></div>
+              <span class="event-pill">DAY ONE</span>
+            </div>
+
+            <div class="event-body">
+              <h3 class="event-name">Rasm e Haldi</h3>
+              
+              <div class="event-meta-list">
+                <div class="meta-row">
+                  <span class="meta-label">DATE &amp; TIME</span>
+                  <div class="meta-detail">
+                    <strong>Friday, 1 January 2027</strong>
+                    <span>8:00 PM onwards</span>
+                  </div>
+                </div>
+
+                <div class="meta-row">
+                  <span class="meta-label">VENUE</span>
+                  <div class="meta-detail">
+                    <span>Modern Gareen Lawn, Pethasur, Gorewada</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Add to Google Calendar Link (Verbatim URL) -->
+              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Rasm+e+Haldi+%E2%80%94+Rahil+%26+Aiman&amp;dates=20270101T143000Z/20270101T173000Z&amp;details=Rasm+e+Haldi%2C+8%3A00+PM+onwards&amp;location=Modern+Gareen+Lawn%2C+Pethasur%2C+Gorewada" target="_blank" rel="noopener noreferrer" class="calendar-btn">ADD TO CALENDAR</a>
+            </div>
+          </article>
+
+          <!-- Event 2: Nikah Ceremony -->
+          <article class="event-card marble-gold-card reveal-card">
+            <div class="event-image-wrap">
+              <img src="assets/decorations/media-generation-nikah-rings-lantern-0-e43fc87e-fbbb-4b36-9009-c54abe8a780c.webp" alt="Nikah ceremony rings and lantern" class="event-image" loading="lazy">
+              <div class="event-image-overlay"></div>
+              <span class="event-pill">DAY TWO</span>
+            </div>
+
+            <div class="event-body">
+              <h3 class="event-name">Nikah Ceremony</h3>
+              
+              <div class="event-meta-list">
+                <div class="meta-row">
+                  <span class="meta-label">DATE &amp; TIME</span>
+                  <div class="meta-detail">
+                    <strong>Saturday, 2 January 2027</strong>
+                    <span>After Namaz-e-Maghrib, 7:00 PM onwards</span>
+                  </div>
+                </div>
+
+                <div class="meta-row">
+                  <span class="meta-label">VENUE</span>
+                  <div class="meta-detail">
+                    <span>Shyam Garden Lawns, Ayappa Nagar, Ring Road, Nagpur</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Add to Google Calendar Link (Verbatim URL) -->
+              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nikah+Ceremony+%E2%80%94+Rahil+%26+Aiman&amp;dates=20270102T133000Z/20270102T153000Z&amp;details=Nikah+Ceremony+after+Namaz-e-Maghrib%2C+7%3A00+PM+onwards&amp;location=Shyam+Garden+Lawns%2C+Ayappa+Nagar%2C+Ring+Road%2C+Nagpur" target="_blank" rel="noopener noreferrer" class="calendar-btn">ADD TO CALENDAR</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 6: DRESS CODE (Feature 6)
+         Two gold-bordered cream cards side by side
+         ------------------------------------------------------- -->
+    <section id="dress-code" class="section dresscode-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">ATTIRE GUIDANCE</span>
+          <h2 class="section-title">Dress Code</h2>
+          <p class="section-desc">We invite you to dress in harmony with our celebratory themes</p>
+        </div>
+
+        <div class="dress-cards-grid">
+          <!-- Dress Card 1: Haldi -->
+          <div class="dress-card marble-gold-card reveal-card">
+            <span class="dress-event-tag">RASM E HALDI</span>
+            <p class="dress-instruction">Party wear with a touch of glitter and shimmer</p>
+          </div>
+
+          <!-- Dress Card 2: Nikah -->
+          <div class="dress-card marble-gold-card reveal-card">
+            <span class="dress-event-tag">NIKAH CEREMONY</span>
+            <p class="dress-instruction">Wear anything of your choice</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 8: COUNTDOWN (Feature 1)
+         Hold-the-moon reveal to Nikah: Saturday 2 Jan 2027, 7:00 PM IST
+         Reversible on scroll
+         ------------------------------------------------------- -->
+    <section id="countdown" class="section countdown-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">العد التنازلي</span>
+          <h2 class="section-title">Counting The Moments</h2>
+          <p class="section-desc">Until we step into our forever together in holy matrimony</p>
+        </div>
+
+        <div class="countdown-widget-wrap reveal-card">
+          <!-- Hold-the-moon cover container -->
+          <div id="moon-countdown-cover" class="moon-countdown-cover">
+            <span class="moon-label-above">HOLD MOON TO REVEAL</span>
+            <div class="moon-touch-area" id="moon-touch-area" role="button" aria-label="Hold crescent moon to reveal countdown">
+              <!-- Circular SVG Progress Ring -->
+              <svg class="progress-ring-svg" width="220" height="220" viewBox="0 0 220 220">
+                <circle class="ring-bg" cx="110" cy="110" r="100"/>
+                <circle id="moon-progress-circle" class="ring-indicator" cx="110" cy="110" r="100"/>
+              </svg>
+
+              <!-- Central Moon Disc -->
+              <div class="moon-disc">
+                <div class="moon-crescent-art">
+                  <svg viewBox="0 0 100 100" class="crescent-svg">
+                    <path d="M50 15 A 35 35 0 1 0 85 50 A 30 30 0 1 1 50 15 Z" fill="#B9975B"/>
+                    <polygon points="68,28 71,36 79,36 73,41 75,49 68,44 61,49 63,41 57,36 65,36" fill="#B9975B"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <p class="moon-helper-note">COUNTDOWN TO NIKAH • PRESS &amp; HOLD FOR 3 SECONDS</p>
+          </div>
+
+          <!-- Ticking Countdown Container (Hidden until revealed) -->
+          <div id="countdown-ticker" class="countdown-ticker" aria-live="polite" style="display:none;">
+            <div class="countdown-header-badge">COUNTDOWN TO NIKAH</div>
+            <p class="countdown-target-label">Saturday, 2 January 2027 • 7:00 PM IST</p>
+
+            <div class="countdown-grid">
+              <div class="time-block">
+                <div class="time-number" id="cd-days">00</div>
+                <div class="time-label">DAYS</div>
+              </div>
+              <div class="time-colon">:</div>
+              <div class="time-block">
+                <div class="time-number" id="cd-hours">00</div>
+                <div class="time-label">HOURS</div>
+              </div>
+              <div class="time-colon">:</div>
+              <div class="time-block">
+                <div class="time-number" id="cd-minutes">00</div>
+                <div class="time-label">MINUTES</div>
+              </div>
+              <div class="time-colon">:</div>
+              <div class="time-block">
+                <div class="time-number" id="cd-seconds">00</div>
+                <div class="time-label">SECONDS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION: GALLERY
+         4 real couple photos
+         ------------------------------------------------------- -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">MOMENTS</span>
+          <h2 class="section-title">Memories &amp; Reflections</h2>
+          <p class="section-desc">Glimpses of grace, tradition, and everlasting commitment</p>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Photo 1: Hands with Henna & Bangles -->
+          <div class="gallery-item real-photo-card reveal-card">
+            <div class="gallery-img-wrap">
+              <img src="assets/photos-couple-real/couple-hands-henna-real.jpg" alt="Rahil and Aiman holding hands with henna, bangles, and floral garlands" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Photo 2: Couple from Behind -->
+          <div class="gallery-item real-photo-card reveal-card">
+            <div class="gallery-img-wrap">
+              <img src="assets/photos-couple-real/couple-from-behind.jpg" alt="Rahil and Aiman from behind at the venue" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Photo 3: Couple Seated at Night -->
+          <div class="gallery-item real-photo-card reveal-card">
+            <div class="gallery-img-wrap">
+              <img src="assets/photos-couple-real/couple-seated-night.jpg" alt="Rahil and Aiman seated side by side at night" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Photo 4: Engagement Welcome Board -->
+          <div class="gallery-item real-photo-card reveal-card">
+            <div class="gallery-img-wrap">
+              <img src="assets/photos-couple-real/engagement-welcome-board.jpg" alt="Engagement welcome board for Aiman and Rahil" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 10: VENUE & JANUARY 2027 CALENDAR
+         Both venues with map links + January 2027 calendar highlighting 1 & 2 Jan
+         ------------------------------------------------------- -->
+    <section id="venue" class="section venue-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">LOCATIONS</span>
+          <h2 class="section-title">Venues &amp; Directions</h2>
+          <p class="section-desc">We look forward to welcoming you at our celebration destinations</p>
+        </div>
+
+        <!-- Venue Cards -->
+        <div class="venues-grid">
+          <!-- Venue 1: Haldi -->
+          <div class="venue-card marble-gold-card reveal-card">
+            <div class="venue-header">
+              <span class="venue-badge">HALDI VENUE</span>
+              <h3 class="venue-title">Modern Gareen Lawn, Pethasur, Gorewada</h3>
+              <p class="venue-date-label">Friday, 1 January 2027 • 8:00 PM onwards</p>
+            </div>
+            <div class="venue-actions">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Modern+Gareen+Lawn+Pethasur+Gorewada" target="_blank" rel="noopener noreferrer" class="map-link-btn">VIEW ON GOOGLE MAPS</a>
+            </div>
+          </div>
+
+          <!-- Venue 2: Nikah -->
+          <div class="venue-card marble-gold-card reveal-card">
+            <div class="venue-header">
+              <span class="venue-badge">NIKAH VENUE</span>
+              <h3 class="venue-title">Shyam Garden Lawns, Ayappa Nagar, Ring Road, Nagpur</h3>
+              <p class="venue-date-label">Saturday, 2 January 2027 • 7:00 PM onwards</p>
+            </div>
+            <div class="venue-actions">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Shyam+Garden+Lawns+Ayappa+Nagar+Ring+Road+Nagpur" target="_blank" rel="noopener noreferrer" class="map-link-btn">VIEW ON GOOGLE MAPS</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- January 2027 Calendar Widget -->
+        <div class="calendar-widget-wrapper reveal-card">
+          <div class="calendar-card marble-gold-card">
+            <div class="calendar-card-header">
+              <span class="calendar-month-title">JANUARY 2027</span>
+              <span class="calendar-hijri-title">Rajab 1448</span>
+            </div>
+
+            <!-- Calendar Table -->
+            <div class="calendar-grid-table">
+              <div class="cal-day-name">Sun</div>
+              <div class="cal-day-name">Mon</div>
+              <div class="cal-day-name">Tue</div>
+              <div class="cal-day-name">Wed</div>
+              <div class="cal-day-name">Thu</div>
+              <div class="cal-day-name">Fri</div>
+              <div class="cal-day-name">Sat</div>
+
+              <!-- Week 1: 1 Jan 2027 starts on Friday -->
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date highlighted event-day-1" title="1 Jan 2027 (23 Rajab 1448) - Rasm e Haldi">
+                <span class="day-num">1</span>
+                <span class="day-hijri-sub">23 Rajab</span>
+                <span class="day-tag">Haldi</span>
+              </div>
+              <div class="cal-date highlighted event-day-2" title="2 Jan 2027 (24 Rajab 1448) - Nikah Ceremony">
+                <span class="day-num">2</span>
+                <span class="day-hijri-sub">24 Rajab</span>
+                <span class="day-tag">Nikah</span>
+              </div>
+
+              <!-- Week 2 -->
+              <div class="cal-date"><span class="day-num">3</span></div>
+              <div class="cal-date"><span class="day-num">4</span></div>
+              <div class="cal-date"><span class="day-num">5</span></div>
+              <div class="cal-date"><span class="day-num">6</span></div>
+              <div class="cal-date"><span class="day-num">7</span></div>
+              <div class="cal-date"><span class="day-num">8</span></div>
+              <div class="cal-date"><span class="day-num">9</span></div>
+
+              <!-- Week 3 -->
+              <div class="cal-date"><span class="day-num">10</span></div>
+              <div class="cal-date"><span class="day-num">11</span></div>
+              <div class="cal-date"><span class="day-num">12</span></div>
+              <div class="cal-date"><span class="day-num">13</span></div>
+              <div class="cal-date"><span class="day-num">14</span></div>
+              <div class="cal-date"><span class="day-num">15</span></div>
+              <div class="cal-date"><span class="day-num">16</span></div>
+
+              <!-- Week 4 -->
+              <div class="cal-date"><span class="day-num">17</span></div>
+              <div class="cal-date"><span class="day-num">18</span></div>
+              <div class="cal-date"><span class="day-num">19</span></div>
+              <div class="cal-date"><span class="day-num">20</span></div>
+              <div class="cal-date"><span class="day-num">21</span></div>
+              <div class="cal-date"><span class="day-num">22</span></div>
+              <div class="cal-date"><span class="day-num">23</span></div>
+
+              <!-- Week 5 -->
+              <div class="cal-date"><span class="day-num">24</span></div>
+              <div class="cal-date"><span class="day-num">25</span></div>
+              <div class="cal-date"><span class="day-num">26</span></div>
+              <div class="cal-date"><span class="day-num">27</span></div>
+              <div class="cal-date"><span class="day-num">28</span></div>
+              <div class="cal-date"><span class="day-num">29</span></div>
+              <div class="cal-date"><span class="day-num">30</span></div>
+
+              <!-- Week 6 -->
+              <div class="cal-date"><span class="day-num">31</span></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+              <div class="cal-date empty"></div>
+            </div>
+
+            <div class="calendar-legend">
+              <span class="legend-item"><span class="legend-dot dot-1"></span> 1 Jan (23 Rajab): Rasm e Haldi</span>
+              <span class="legend-item"><span class="legend-dot dot-2"></span> 2 Jan (24 Rajab): Nikah Ceremony</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 11: DUA
+         "A blessing for our union" with Ar-Rum 30:21 & blessing text
+         ------------------------------------------------------- -->
+    <section id="dua" class="section dua-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">PRAYERS &amp; BLESSINGS</span>
+          <h2 class="section-title">A blessing for our union</h2>
+        </div>
+
+        <div class="dua-card marble-gold-card reveal-card">
+          <div class="quran-verse-block mb-lg">
+            <p class="quran-arabic" dir="rtl" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا</p>
+            <p class="quran-translation">&ldquo;And among His signs is that He created for you spouses from among yourselves.&rdquo;</p>
+            <p class="quran-reference">— Surah Ar-Rum (30:21)</p>
+          </div>
+
+          <div class="gold-ornament-separator">
+            <span class="ornament-line"></span>
+            <span class="ornament-gem">✦</span>
+            <span class="ornament-line"></span>
+          </div>
+
+          <p class="union-blessing-text">
+            &ldquo;May Allah bless our union with endless love, mercy and barakah. May He fill our hearts with understanding, our home with peace and our journey together with countless blessings. May we be each other's comfort in this life and be reunited in Jannatul Firdaus. Ameen Ya Rabbal Alameen.&rdquo;
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION: SEND A MESSAGE
+         Leave a dua or a wish for Rahil & Aiman via WhatsApp
+         ------------------------------------------------------- -->
+    <section id="send-message" class="section message-section">
+      <div class="container">
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle-gold">BLESSINGS &amp; WISHES</span>
+          <h2 class="section-title">Send a Message</h2>
+          <p class="section-desc">Leave a dua or a wish for Rahil &amp; Aiman.</p>
+        </div>
+
+        <div class="message-card marble-gold-card reveal-card">
+          <form id="whatsapp-message-form" class="message-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="guest-name" class="form-label">YOUR NAME</label>
+              <input type="text" id="guest-name" class="form-input" placeholder="Enter your name" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="guest-message" class="form-label">YOUR MESSAGE</label>
+              <textarea id="guest-message" class="form-textarea" rows="4" placeholder="Write your heartfelt dua or warm wishes..."></textarea>
+            </div>
+
+            <div class="form-actions text-center">
+              <button id="send-whatsapp-btn" class="gold-outline-btn send-whatsapp-btn" type="button">SEND VIA WHATSAPP</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 12: CLOSING
+         "With love & duas, Rahil & Aiman", Share Invitation button (Feature 8),
+         and Shukran line
+         ------------------------------------------------------- -->
+    <section id="closing" class="section closing-section">
+      <div class="container text-center">
+        <div class="closing-card marble-gold-card reveal-card">
+          <div class="closing-monogram-circle">
+            <span class="monogram-initials">R &amp; A</span>
+          </div>
+
+          <h3 class="closing-signoff">With love &amp; duas,</h3>
+          <h2 class="closing-names">Rahil &amp; Aiman</h2>
+
+          <!-- Feature 8: Gold Share Invitation Button -->
+          <div class="share-button-wrapper">
+            <button id="share-invitation-btn" class="share-invitation-btn" type="button">SHARE INVITATION</button>
+          </div>
+
+          <div class="gold-ornament-separator">
+            <span class="ornament-line"></span>
+            <span class="ornament-gem">✦</span>
+            <span class="ornament-line"></span>
+          </div>
+
+          <!-- Verbatim Shukran line -->
+          <p class="closing-shukran-line">
+            &ldquo;May Allah bless our union with endless love, mercy and barakah. Ameen.&rdquo;
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------------------
+         SECTION 13: FINALE
+         Gate that opens as guest scrolls to the end,
+         revealing Camlica Mosque courtyard at night with reflective floor.
+         Scrolling back closes the gate to its original position.
+         ------------------------------------------------------- -->
+    <section id="finale" class="section finale-section">
+      <div class="finale-sticky-wrapper">
+        <!-- Background Reveal Image (Camlica Mosque Courtyard at Night) -->
+        <div class="finale-bg-layer">
+          <img src="assets/photos-real/real-camlica-mosque.jpg" alt="Camlica Mosque courtyard at night with reflective floor" class="finale-bg-img">
+          <div class="finale-overlay-glow"></div>
+          <div class="finale-center-text">
+            <p class="finale-arabic" dir="rtl" lang="ar">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا</p>
+            <h3 class="finale-title">Rahil &amp; Aiman</h3>
+            <p class="finale-date">1 &amp; 2 January 2027</p>
+            <p class="finale-shukran">شكرًا لزيارتكم • Thank you</p>
+          </div>
+        </div>
+
+        <!-- The 3D Gate Doors (Open on scroll, close on scroll back) -->
+        <div class="gate-portal-stage" id="gate-portal-stage">
+          <!-- Left Gate Leaf -->
+          <div class="gate-leaf gate-left" id="gate-left">
+            <div class="gate-panel">
+              <div class="gate-lattice-pattern"></div>
+              <div class="gate-arch-crest"></div>
+              <div class="gate-handle handle-left"></div>
+              <div class="gate-border-inlay"></div>
+            </div>
+          </div>
+
+          <!-- Right Gate Leaf -->
+          <div class="gate-leaf gate-right" id="gate-right">
+            <div class="gate-panel">
+              <div class="gate-lattice-pattern"></div>
+              <div class="gate-arch-crest"></div>
+              <div class="gate-handle handle-right"></div>
+              <div class="gate-border-inlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Toast notification for copied text -->
+  <div id="toast-message" class="toast-message" role="alert" aria-live="polite">
+    Invitation copied
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>

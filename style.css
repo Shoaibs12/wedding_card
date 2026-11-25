@@ -1,0 +1,2098 @@
+/* ==========================================================================
+   RAHIL & AIMAN WEDDING INVITATION
+   Theme: Omar & Leen (Scent of Jasmine / White Marble & Gold)
+   Opening: Blossom & Oud (Closed Envelope & Parting Champagne Curtains)
+   ========================================================================== */
+
+/* --- ROOT VARIABLES & PALETTE --- */
+:root {
+  --color-gold: #B9975B;
+  --color-gold-border: #B9975B;
+  --color-gold-dark: #8A6A2D;
+  
+  --color-marble-white: #FAF9F6;
+  --color-ivory: #F7F1E3;
+  --color-ivory-warm: #FAF5EB;
+  --color-blush-soft: #FBF4EE;
+  
+  --color-text-main: #3A2E22;
+  --color-text-muted: #5A4B3C;
+  --color-text-gold: #B9975B;
+  
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', sans-serif;
+  --font-arabic: 'Amiri', serif;
+  
+  --transition-glide: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- RESET & GLOBAL STYLES --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--color-marble-white);
+  color: var(--color-text-main);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  background-color: var(--color-marble-white);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(247, 241, 227, 0.6) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(251, 244, 238, 0.6) 0%, transparent 50%),
+    linear-gradient(to bottom, #FAF9F6 0%, #F8F4EC 50%, #FAF8F3 100%);
+  background-attachment: fixed;
+  color: var(--color-text-main);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   SECTION 1: BLOSSOM & OUD OPENING OVERLAY
+   ========================================================================== */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background: radial-gradient(circle at center, #FDF9F3 0%, #F3E9DA 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.opening-overlay.is-finished {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Fullscreen toggle button */
+.fullscreen-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 10002;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-gold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.fullscreen-btn:hover {
+  transform: scale(1.06);
+  background: #ffffff;
+}
+
+/* Sparkling particles on canvas */
+.opening-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10001;
+}
+
+/* The Envelope Stage */
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: transform 1s ease, opacity 0.8s ease;
+}
+
+.opening-overlay.opening-triggered .envelope-stage {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.envelope-outer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
+  max-height: 310px;
+  cursor: pointer;
+}
+
+.envelope-shadow {
+  position: absolute;
+  inset: 12px;
+  top: 24px;
+  background: rgba(85, 60, 20, 0.28);
+  filter: blur(28px);
+  border-radius: 12px;
+  transform: translateY(16px);
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FDF7EE 0%, #F5EADB 100%);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(70, 50, 15, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(220, 195, 150, 0.6);
+  overflow: hidden;
+}
+
+.envelope-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7) 0%, transparent 80%),
+    linear-gradient(45deg, rgba(230, 205, 160, 0.1) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(230, 205, 160, 0.1) 25%, transparent 25%);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+/* Side & bottom envelope folds */
+.envelope-fold-left {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-bottom: 155px solid #F6EDDE;
+  border-right: 200px solid transparent;
+  filter: drop-shadow(1px 0 1px rgba(185, 151, 91, 0.12));
+}
+
+.envelope-fold-right {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-bottom: 155px solid #F3E7D5;
+  border-left: 200px solid transparent;
+  filter: drop-shadow(-1px 0 1px rgba(185, 151, 91, 0.12));
+}
+
+.envelope-fold-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-bottom: 130px solid #F8EFE3;
+  border-left: 195px solid transparent;
+  border-right: 195px solid transparent;
+  box-shadow: 0 -4px 14px rgba(185, 151, 91, 0.08);
+}
+
+/* Top Flap with embossed filigree */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transform-origin: top center;
+  filter: drop-shadow(0 6px 14px rgba(70, 50, 20, 0.15));
+}
+
+.flap-filigree {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Gold Wax Seal */
+.wax-seal {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F0D79B 0%, #C99E56 50%, #8D6723 100%);
+  box-shadow: 
+    0 6px 18px rgba(90, 60, 15, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.8s ease;
+  user-select: none;
+}
+
+.wax-seal-outer-rim {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 245, 220, 0.7);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.wax-seal-inner {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wax-seal-calligraphy {
+  width: 100%;
+  height: 100%;
+}
+
+.wax-seal-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 200, 120, 0.7) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+/* Enlarged Glowing Seal State on Tap (~0.8s) */
+.wax-seal.is-enlarged {
+  transform: translateX(-50%) scale(1.35);
+  box-shadow: 0 12px 34px rgba(185, 151, 91, 0.65), 0 0 40px rgba(230, 200, 120, 0.8);
+}
+
+.wax-seal.is-enlarged .wax-seal-glow {
+  opacity: 1;
+}
+
+/* Envelope hint below */
+.envelope-hint {
+  margin-top: 34px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: gentleFloat 2.6s ease-in-out infinite;
+}
+
+.tap-to-open-text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.tap-finger-icon {
+  color: var(--color-gold);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+
+/* ==========================================================================
+   CURTAINS STAGE: DRAPED CHAMPAGNE REVEAL
+   Smooth 2.5s parting left and right uncover the hero completely
+   ========================================================================== */
+.curtains-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10005;
+  display: flex;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.curtains-stage.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  height: 100%;
+  background: 
+    linear-gradient(to bottom, #F9F1E2 0%, #ECD8B7 40%, #E3C89E 70%, #D8B785 100%);
+  box-shadow: 0 0 50px rgba(90, 65, 20, 0.35);
+  transition: transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.curtain-left {
+  left: 0;
+  transform: translateX(0);
+}
+
+.curtain-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+/* Parting transformation */
+.curtains-stage.part-curtains .curtain-left {
+  transform: translateX(-101%);
+}
+
+.curtains-stage.part-curtains .curtain-right {
+  transform: translateX(101%);
+}
+
+/* Luxurious fabric folds and sheen */
+.curtain-fold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 33.333%;
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.35) 0%, 
+    rgba(0, 0, 0, 0.08) 50%, 
+    rgba(255, 255, 255, 0.25) 100%
+  );
+}
+
+.fold-1 { left: 0%; }
+.fold-2 { left: 33.333%; }
+.fold-3 { left: 66.666%; }
+
+.curtain-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.45) 0%, transparent 75%);
+}
+
+.curtain-trim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #B9975B 0px,
+    #F2DFC0 6px,
+    #8A6A2D 12px
+  );
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.curtain-left .curtain-trim { right: 0; }
+.curtain-right .curtain-trim { left: 0; }
+
+.curtain-glow-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  background: #FFF8E7;
+  box-shadow: 0 0 35px 15px rgba(245, 215, 140, 0.9);
+  transition: opacity 1.2s ease;
+  z-index: 10006;
+}
+
+.curtains-stage.part-curtains .curtain-glow-seam {
+  opacity: 0;
+}
+
+
+/* ==========================================================================
+   FLOATING AUDIO BUTTON (Strictly Bottom-Right, Pale Round Button)
+   Appears only after curtain reveal
+   ========================================================================== */
+.music-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9990;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #FAF9F6;
+  border: 1px solid var(--color-gold);
+  color: var(--color-text-main);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, border-color 0.3s ease;
+}
+
+.music-toggle-btn.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.music-toggle-btn:hover {
+  transform: scale(1.08);
+  background: #FFFFFF;
+  border-color: #3A2E22;
+}
+
+.music-toggle-btn.is-playing {
+  border-color: #3A2E22;
+  box-shadow: 0 0 16px rgba(185, 151, 91, 0.45);
+}
+
+.music-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.music-icon {
+  width: 22px;
+  height: 22px;
+  display: none;
+  color: var(--color-text-main);
+}
+
+.music-toggle-btn.is-playing .music-icon-playing {
+  display: block;
+}
+
+.music-toggle-btn.is-paused .music-icon-paused,
+.music-toggle-btn:not(.is-playing) .music-icon-paused {
+  display: block;
+}
+
+
+/* ==========================================================================
+   PETALS BURST (Feature 7)
+   ========================================================================== */
+.petal-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -40px;
+  width: 18px;
+  height: 24px;
+  border-radius: 50% 50% 50% 10%;
+  opacity: 0.9;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: fallAndSway linear forwards;
+}
+
+.petal-blush {
+  background: radial-gradient(circle at 30% 30%, #FFE8EA 0%, #F5C6CB 70%, #E8A8B0 100%);
+  box-shadow: 0 2px 6px rgba(220, 150, 160, 0.2);
+}
+
+.petal-gold {
+  background: radial-gradient(circle at 30% 30%, #FFF5DB 0%, #E5C378 70%, #B9975B 100%);
+  box-shadow: 0 2px 6px rgba(185, 151, 91, 0.25);
+}
+
+.petal-white {
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F8F5F0 70%, #E8E2D5 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes fallAndSway {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg) scale(1);
+    opacity: 0;
+  }
+}
+
+
+/* ==========================================================================
+   MAIN CONTENT & REVERSIBLE SCROLL TRANSITIONS
+   ========================================================================== */
+.main-content {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.section {
+  padding: 110px 0;
+  position: relative;
+}
+
+/* Subtle marble texture & gold frame styling */
+.marble-gold-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 2px;
+  padding: 42px 28px;
+  border: 1px solid var(--color-gold);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.marble-gold-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(185, 151, 91, 0.25);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Card corner motifs */
+.card-corner-motif {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-gold);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.card-corner-motif.top-left {
+  top: 9px;
+  left: 9px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.card-corner-motif.top-right {
+  top: 9px;
+  right: 9px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.card-corner-motif.bottom-left {
+  bottom: 9px;
+  left: 9px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.card-corner-motif.bottom-right {
+  bottom: 9px;
+  right: 9px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* Reversible Scroll Animation Classes */
+.reveal-item, .reveal-card {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible, .reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section Header Typography */
+.section-subtitle-gold {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-text-main);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.section-desc {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-text-main);
+  max-width: 440px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   SECTION 2: HERO SECTION (Omar & Leen Style)
+   ========================================================================== */
+.hero-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 40px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: 
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.98) 0%, rgba(247, 241, 227, 0.85) 60%, rgba(243, 233, 218, 0.95) 100%);
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-arch-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  max-width: 480px;
+  height: 94%;
+  max-height: 720px;
+  opacity: 0.35;
+  filter: drop-shadow(0 4px 20px rgba(185, 151, 91, 0.12));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-luminous-light {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -25%);
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(230, 205, 160, 0.2) 60%, transparent 75%);
+  filter: blur(35px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Bismillah */
+.bismillah-wrapper {
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.bismillah-arabic {
+  font-family: var(--font-arabic);
+  font-size: 2.1rem;
+  color: var(--color-gold);
+  line-height: 1.4;
+}
+
+.gold-filigree-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.divider-line {
+  display: inline-block;
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.divider-crescent {
+  color: var(--color-gold);
+  font-size: 0.85rem;
+}
+
+.invitation-intro-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  max-width: 360px;
+  margin: 0 auto 16px;
+  line-height: 1.5;
+}
+
+/* Couple Names */
+.hero-names-wrap {
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.groom-name, .bride-name {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--color-text-main);
+  line-height: 1.1;
+}
+
+.ampersand {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gold);
+  margin: -2px 0;
+}
+
+/* Feature 7: Scatter Petals Button & Global Outline Button Style */
+.scatter-petals-wrap {
+  margin-bottom: 16px;
+}
+
+.gold-outline-btn,
+.scatter-petals-btn,
+.calendar-btn,
+.map-link-btn,
+.share-invitation-btn,
+.send-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 26px;
+  background: transparent;
+  border: 1px solid var(--color-gold);
+  border-radius: 2px;
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  box-shadow: none;
+  transition: border-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.gold-outline-btn:hover,
+.gold-outline-btn:active,
+.scatter-petals-btn:hover,
+.scatter-petals-btn:active,
+.calendar-btn:hover,
+.calendar-btn:active,
+.map-link-btn:hover,
+.map-link-btn:active,
+.share-invitation-btn:hover,
+.share-invitation-btn:active,
+.send-whatsapp-btn:hover,
+.send-whatsapp-btn:active {
+  background: transparent;
+  border-color: #3A2E22;
+  color: #3A2E22;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Scroll Down Hint */
+.scroll-down-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+
+.scroll-down-text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.scroll-down-chevron {
+  color: var(--color-gold);
+  animation: bounceDown 2.2s infinite;
+}
+
+@keyframes bounceDown {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(6px); }
+  60% { transform: translateY(3px); }
+}
+
+
+/* ==========================================================================
+   SECTION 3: OUR STORY / INVITATION (Surah Ar-Rum 30:21)
+   ========================================================================== */
+.story-section {
+  background: 
+    linear-gradient(rgba(250, 248, 245, 0.93), rgba(250, 248, 245, 0.93)),
+    url('assets/photos-real/real-corridor-lamps.jpg') center/cover no-repeat;
+}
+
+.story-card {
+  text-align: center;
+}
+
+.card-inner {
+  padding: 8px 12px;
+}
+
+.section-tag-gold {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 14px;
+}
+
+.card-bismillah {
+  font-family: var(--font-arabic);
+  font-size: 2rem;
+  color: var(--color-gold);
+  margin-bottom: 18px;
+}
+
+.story-lead-quote {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-text-main);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.gold-ornament-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px auto;
+}
+
+.ornament-line {
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.ornament-gem {
+  color: var(--color-gold);
+  font-size: 0.95rem;
+}
+
+.quran-verse-block {
+  padding: 22px 18px;
+  background: rgba(247, 241, 227, 0.45);
+  border: 1px solid rgba(185, 151, 91, 0.3);
+  border-radius: 2px;
+}
+
+.quran-arabic {
+  font-family: var(--font-arabic);
+  font-size: 1.9rem;
+  color: var(--color-gold);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.quran-translation {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--color-text-main);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.quran-reference {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+
+/* ==========================================================================
+   SECTION 4: SCRATCH-TO-REVEAL DATE CARD (Feature 3)
+   ========================================================================== */
+.scratch-section {
+  background: transparent;
+}
+
+.scratch-card-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.scratch-card-container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 280px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: none;
+  border: 1px solid var(--color-gold);
+  user-select: none;
+}
+
+.scratch-under-content {
+  position: absolute;
+  inset: 0;
+  background: #FFFDF9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  text-align: center;
+  z-index: 1;
+}
+
+.scratch-revealed-inner {
+  width: 100%;
+}
+
+.scratch-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.revealed-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-text-main);
+  margin-bottom: 6px;
+}
+
+.revealed-datetime {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--color-text-main);
+  font-style: normal;
+}
+
+.revealed-divider {
+  margin: 10px 0;
+  color: var(--color-gold);
+  font-size: 0.8rem;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.8s ease;
+}
+
+.scratch-canvas.is-cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   SECTION 5: EVENT CARDS (Feature 4)
+   ========================================================================== */
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .events-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.event-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.event-card:hover .event-image {
+  transform: scale(1.04);
+}
+
+.event-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(30, 22, 18, 0.6) 100%);
+}
+
+.event-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #FAF9F6;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  padding: 5px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--color-gold);
+}
+
+.event-body {
+  padding: 28px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.event-name {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: var(--color-text-main);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.event-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-grow: 1;
+}
+
+.meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.meta-detail {
+  display: flex;
+  flex-direction: column;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.meta-detail strong {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+.meta-detail span {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--color-text-main);
+}
+
+
+
+/* ==========================================================================
+   SECTION 7: DRESS CODE (Feature 6)
+   ========================================================================== */
+.dress-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 580px) {
+  .dress-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.dress-card {
+  text-align: center;
+  padding: 34px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dress-event-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.dress-instruction {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--color-text-main);
+  line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   SECTION 8: COUNTDOWN (Feature 1)
+   ========================================================================== */
+.countdown-widget-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.moon-countdown-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 2px;
+  border: 1px solid var(--color-gold);
+  box-shadow: none;
+}
+
+.moon-label-above {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.moon-touch-area {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+
+.progress-ring-svg {
+  transform: rotate(-90deg);
+  position: absolute;
+  inset: 0;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(185, 151, 91, 0.16);
+  stroke-width: 5;
+}
+
+.ring-indicator {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 628;
+  stroke-dashoffset: 628;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.moon-disc {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #FFFFFF 0%, #FAF6EE 70%, #F5ECDB 100%);
+  border: 1px solid rgba(185, 151, 91, 0.35);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  transition: transform 0.3s ease;
+}
+
+.moon-touch-area.is-holding .moon-disc {
+  transform: scale(0.96);
+}
+
+.moon-crescent-art {
+  width: 70px;
+  height: 70px;
+}
+
+.crescent-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.moon-helper-note {
+  margin-top: 20px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Ticking Countdown */
+.countdown-ticker {
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 2px;
+  border: 1px solid var(--color-gold);
+  box-shadow: none;
+  text-align: center;
+  animation: fadeInSlow 0.8s ease;
+}
+
+.countdown-header-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  font-weight: 400;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.countdown-target-label {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--color-text-main);
+  margin-bottom: 26px;
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.time-block {
+  min-width: 65px;
+  padding: 12px 6px;
+  background: transparent;
+  border-radius: 2px;
+  border: 1px solid var(--color-gold);
+  box-shadow: none;
+}
+
+.time-number {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--color-text-main);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.time-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.time-colon {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--color-gold);
+  font-weight: 300;
+}
+
+@keyframes fadeInSlow {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   SECTION 9: GALLERY
+   ========================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 580px) {
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gallery-item {
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: var(--shadow-marble);
+  border: 1px solid var(--color-gold-border);
+  background: #FFFFFF;
+}
+
+.gallery-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.04);
+}
+
+
+
+
+/* ==========================================================================
+   SECTION 10: VENUES & JANUARY 2027 CALENDAR
+   ========================================================================== */
+.venue-section {
+  background: 
+    linear-gradient(rgba(250, 248, 245, 0.94), rgba(250, 248, 245, 0.94)),
+    url('assets/photos-real/real-mosque-courtyard-night.jpg') center/cover no-repeat;
+}
+
+.venues-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+@media (min-width: 580px) {
+  .venues-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.venue-card {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.venue-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--color-gold);
+  margin-bottom: 8px;
+}
+
+.venue-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.venue-date-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 18px;
+}
+
+.map-link-btn {
+  width: 100%;
+}
+
+/* January 2027 Calendar Widget */
+.calendar-widget-wrapper {
+  max-width: 440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.calendar-card {
+  padding: 24px 16px;
+  overflow: hidden;
+}
+
+.calendar-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(185, 151, 91, 0.25);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.calendar-month-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.calendar-hijri-title {
+  font-family: var(--font-arabic);
+  font-size: 1.15rem;
+  color: var(--color-text-main);
+}
+
+.calendar-grid-table {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  width: 100%;
+}
+
+.cal-day-name {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--color-gold);
+  padding: 4px 0;
+  text-transform: uppercase;
+}
+
+.cal-date {
+  min-height: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  border-radius: 2px;
+  color: var(--color-text-main);
+  position: relative;
+  padding: 2px 1px;
+  overflow: hidden;
+}
+
+.cal-date.empty {
+  visibility: hidden;
+}
+
+.cal-date.highlighted {
+  background: rgba(185, 151, 91, 0.12);
+  border: 1px solid var(--color-gold);
+  color: var(--color-text-main);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.day-num {
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.day-hijri-sub {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  line-height: 1;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.day-tag {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(185, 151, 91, 0.2);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+
+/* ==========================================================================
+   SECTION 11: DUA
+   ========================================================================== */
+.dua-card {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.union-blessing-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--color-text-main);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================================================
+   SECTION: SEND A MESSAGE (WhatsApp Message to Couple)
+   ========================================================================== */
+.message-section {
+  position: relative;
+}
+
+.message-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 38px 28px;
+}
+
+.message-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: #FAF9F6;
+  border: 1px solid rgba(185, 151, 91, 0.4);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--color-text-main);
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: rgba(90, 75, 60, 0.55);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--color-gold);
+  background: #FFFFFF;
+}
+
+.send-whatsapp-btn {
+  width: 100%;
+  padding: 13px 28px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   SECTION 12: CLOSING & SHARE INVITATION (Feature 8)
+   ========================================================================== */
+.closing-card {
+  padding: 45px 28px;
+}
+
+.closing-monogram-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  background: rgba(247, 241, 227, 0.5);
+  box-shadow: 0 4px 12px rgba(185, 151, 91, 0.15);
+}
+
+.monogram-initials {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.closing-signoff {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.closing-names {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+.share-button-wrapper {
+  margin-bottom: 24px;
+}
+
+.closing-shukran-line {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-text-main);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================================================
+   SECTION 13: FINALE (Smooth 3D Reversible Opening Gate)
+   ========================================================================== */
+.finale-section {
+  padding: 0;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: #0E0B09;
+}
+
+.finale-sticky-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.finale-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.finale-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.finale-overlay-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(14, 11, 9, 0.3) 0%, rgba(14, 11, 9, 0.75) 100%);
+}
+
+.finale-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #FFFFFF;
+  z-index: 2;
+  width: 90%;
+  max-width: 460px;
+}
+
+.finale-arabic {
+  font-family: var(--font-arabic);
+  font-size: 2.1rem;
+  color: #E6CA85;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.finale-title {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.finale-date {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #F7EAD0;
+  margin-bottom: 14px;
+}
+
+.finale-shukran {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #B9975B;
+}
+
+/* 3D Gate Portal Stage */
+.gate-portal-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  display: flex;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.gate-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  height: 100%;
+  background: linear-gradient(135deg, #1C1510 0%, #2A1F17 50%, #150F0B 100%);
+  border: 2px solid #8A6A2D;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.85);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.gate-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 3px solid #D4AF37;
+}
+
+.gate-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 3px solid #D4AF37;
+}
+
+.gate-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-lattice-pattern {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background-image: 
+    radial-gradient(circle at center, rgba(185, 151, 91, 0.15) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(185, 151, 91, 0.1) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(185, 151, 91, 0.1) 25%, transparent 25%);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+}
+
+.gate-border-inlay {
+  position: absolute;
+  inset: 34px;
+  border: 1px dashed rgba(212, 175, 55, 0.3);
+}
+
+.gate-handle {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 70px;
+  border-radius: 12px;
+  background: linear-gradient(to right, #F5DCA3, #B9975B, #6A4F1D);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  transform: translateY(-50%);
+}
+
+.handle-left { right: 14px; }
+.handle-right { left: 14px; }
+
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toast-message {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  background: rgba(250, 249, 246, 0.96);
+  color: #3A2E22;
+  border: 1px solid var(--color-gold);
+  padding: 10px 22px;
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10200;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-message.is-active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE OPTIMIZATIONS (Mobile-first tuning)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  .groom-name, .bride-name {
+    font-size: 2.7rem;
+  }
+  .ampersand {
+    font-size: 1.8rem;
+  }
+  .bismillah-arabic {
+    font-size: 1.85rem;
+  }
+  .section-title {
+    font-size: 1.85rem;
+  }
+  .marble-gold-card {
+    padding: 28px 18px;
+  }
+  .time-block {
+    min-width: 52px;
+    padding: 10px 4px;
+  }
+  .time-number {
+    font-size: 1.55rem;
+  }
+  .music-toggle-btn {
+    bottom: 18px;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+  }
+}
