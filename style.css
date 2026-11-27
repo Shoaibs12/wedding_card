@@ -1483,14 +1483,14 @@ a {
    ========================================================================== */
 .gallery-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   margin-bottom: 18px;
 }
 
-@media (min-width: 580px) {
+@media (max-width: 480px) {
   .gallery-grid {
-    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 }
 
@@ -1505,7 +1505,7 @@ a {
 .gallery-img-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
 }
 

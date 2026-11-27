@@ -89,6 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isOpeningTriggered) return;
     isOpeningTriggered = true;
 
+    // Change 4: Start background music automatically on the open tap
+    startMusic();
+
     // Step 2: Gold seal enlarges briefly (~0.8s) glowing softly
     waxSeal.classList.add('is-enlarged');
 
@@ -122,9 +125,18 @@ document.addEventListener('DOMContentLoaded', () => {
           if (animFrameId) cancelAnimationFrame(animFrameId);
 
           // Reveal floating speaker button at bottom-right
-          // Music does NOT start automatically (Hard rule)
           musicToggleBtn.classList.add('is-visible');
-          musicToggleBtn.classList.add('is-paused');
+          if (isPlaying) {
+            musicToggleBtn.classList.add('is-playing');
+            musicToggleBtn.classList.remove('is-paused');
+            musicToggleBtn.setAttribute('aria-label', 'Pause Background Music');
+            musicToggleBtn.setAttribute('title', 'Pause Background Music');
+          } else {
+            musicToggleBtn.classList.add('is-paused');
+            musicToggleBtn.classList.remove('is-playing');
+            musicToggleBtn.setAttribute('aria-label', 'Play Background Music');
+            musicToggleBtn.setAttribute('title', 'Play Background Music');
+          }
         }, 2600);
       }, 150);
     }, 800);
@@ -132,12 +144,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // =========================================================================
-  // 2. BACKGROUND MUSIC SYSTEM (song-b.mp3, Strictly NO Autoplay)
+  // 2. BACKGROUND MUSIC SYSTEM (3 Random Songs, Autoplay on Open Tap)
   // =========================================================================
+  const playlist = [
+    'assets/music/song-a-alfaaz-trimmed.mp3',
+    'assets/music/song-b.mp3',
+    'assets/music/song-c.mp3'
+  ];
+
+  // Pick one of the 3 songs at random on each fresh load (Change 5)
+  const selectedSong = playlist[Math.floor(Math.random() * playlist.length)];
   const weddingAudio = document.getElementById('wedding-audio');
   let isPlaying = false;
 
   if (weddingAudio) {
+    weddingAudio.src = selectedSong;
     weddingAudio.volume = 0.5; // gentle background level (~half volume)
     weddingAudio.loop = true;  // loops seamlessly with no gap
 
@@ -145,6 +166,22 @@ document.addEventListener('DOMContentLoaded', () => {
     weddingAudio.addEventListener('ended', () => {
       weddingAudio.currentTime = 0;
       weddingAudio.play().catch(() => {});
+    });
+  }
+
+  function startMusic() {
+    if (!weddingAudio || isPlaying) return;
+    weddingAudio.volume = 0.5;
+    weddingAudio.play().then(() => {
+      isPlaying = true;
+      if (musicToggleBtn) {
+        musicToggleBtn.classList.remove('is-paused');
+        musicToggleBtn.classList.add('is-playing');
+        musicToggleBtn.setAttribute('aria-label', 'Pause Background Music');
+        musicToggleBtn.setAttribute('title', 'Pause Background Music');
+      }
+    }).catch(err => {
+      console.warn('Playback error on envelope open:', err);
     });
   }
 
@@ -473,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
   shareInvitationBtn.addEventListener('click', () => {
     const shareData = {
       title: 'Wedding Invitation — Rahil & Aiman',
-      text: 'You are cordially invited to celebrate the wedding of Rahil & Aiman on 1st & 2nd January 2027.\n\n• Rasm e Haldi: Friday, 1 Jan 2027, 8:00 PM onwards\n• Nikah Ceremony: Saturday, 2 Jan 2027, 7:00 PM onwards\n\nVenues:\n• Haldi: Modern Gareen Lawn, Pethasur, Gorewada\n• Nikah: Shyam Garden Lawns, Ayappa Nagar, Ring Road, Nagpur',
+      text: 'You are cordially invited to celebrate the wedding of Rahil & Aiman on 1st & 2nd January 2027.\n\n• Rasm e Haldi (Sufi Night): Friday, 1 Jan 2027, 8:00 PM onwards\n• Nikah Ceremony: Saturday, 2 Jan 2027, 7:00 PM onwards\n\nVenues:\n• Haldi: Modern Garden Lawn, Pethasur, Gorewada\n• Nikah: Shyam Garden Lawns, Ayappa Nagar, Ring Road, Nagpur',
       url: window.location.href
     };
 
