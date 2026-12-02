@@ -509,8 +509,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   shareInvitationBtn.addEventListener('click', () => {
     const shareData = {
-      title: 'Wedding Invitation — Rahil & Aiman',
-      text: 'You are cordially invited to celebrate the wedding of Rahil & Aiman on 1st & 2nd January 2027.\n\n• Rasm e Haldi (Sufi Night): Friday, 1 Jan 2027, 8:00 PM onwards\n• Nikah Ceremony: Saturday, 2 Jan 2027, 7:00 PM onwards\n\nVenues:\n• Haldi: Modern Garden Lawn, Pethasur, Gorewada\n• Nikah: Shyam Garden Lawns, Ayappa Nagar, Ring Road, Nagpur',
+      title: 'Wedding Invitation — Aiman with Rahil',
+      text: 'You are cordially invited to celebrate the wedding of Aiman with Rahil on 1st & 2nd January 2027.\n\n• Rasm e Haldi (Sufi Night): Friday, 1 Jan 2027, 8:00 PM onwards\n• Nikah Ceremony: Saturday, 2 Jan 2027, 7:00 PM onwards\n\nVenues:\n• Haldi: Modern Garden Lawn, Pethasur, Gorewada\n• Nikah: Shyam Garden Lawns, Ayappa Nagar, Ring Road, Nagpur',
       url: window.location.href
     };
 
@@ -573,7 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const text = `Assalamu Alaikum! ${name} sends duas and best wishes for Rahil & Aiman: ${message}`;
+    const text = `Assalamu Alaikum! ${name} sends duas and best wishes for Aiman with Rahil: ${message}`;
     const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
 
     window.open(whatsappUrl, '_blank');
