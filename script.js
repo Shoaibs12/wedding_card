@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. BACKGROUND MUSIC SYSTEM (3 Random Songs, Autoplay on Open Tap)
   // =========================================================================
   const playlist = [
-    'assets/music/song-a-alfaaz-trimmed.mp3',
+    'assets/music/song-a-glimpse-piano.mp3',
     'assets/music/song-b.mp3',
     'assets/music/song-c.mp3'
   ];
